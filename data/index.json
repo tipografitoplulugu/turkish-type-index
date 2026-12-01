@@ -1,9 +1,9 @@
 {
   "title": "Yazı Tasarımcıları ve Yazıevleri",
   "subtitle": "Türkiye’den yazı tasarımcılarını ve yazıevlerini bir araya getiren açık dizin.",
-  "updated_at": "2026-11-19T23:19:06+03:00",
-  "total_count": 44,
-  "designers_count": 41,
+  "updated_at": "2026-12-01",
+  "total_count": 45,
+  "designers_count": 42,
   "foundries_count": 3,
   "items": [
     {
@@ -850,6 +850,25 @@
       "brand": null,
       "members": null,
       "affiliation": "Element Type"
+    },
+    {
+      "id": "47-agit-akbulut",
+      "index": 47,
+      "name": "Agit Akbulut",
+      "categories": [
+        "designer"
+      ],
+      "category_labels": [
+        "Yazı Tasarımcısı"
+      ],
+      "link": "https://www.myfonts.com/collections/tiga-type-foundry",
+      "domain": "myfonts.com",
+      "platform": "MyFonts",
+      "image": "assets/thumbnails/item_47.jpg",
+      "dropmark_id": null,
+      "brand": "Tiga Type",
+      "members": null,
+      "affiliation": null
     }
   ]
 }
