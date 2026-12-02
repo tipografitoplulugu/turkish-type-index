@@ -419,6 +419,53 @@ def update_index_html_jsonld(data=None):
     update_sitemap_lastmod(data)
 
 
+def check_member_affiliations(items, errors, warnings, info_messages):
+    """Yazıevi üyeleri ile tasarımcı kayıtlarındaki affiliation eşleşmelerini denetler."""
+    foundries = {}
+    foundry_by_slug = {}
+    member_slugs = {}
+
+    for idx, it in enumerate(items, start=1):
+        if "foundry" not in (it.get("categories") or []):
+            continue
+        item_id = it.get("id") or f"sira-{idx}"
+        fname = (it.get("name") or "").strip()
+        if fname:
+            foundries[fname] = it
+            foundry_by_slug[slugify(fname)] = fname
+        if it.get("affiliation"):
+            errors.append(f"[{item_id}] Yazıevi kaydında 'affiliation' null olmalıdır. Mevcut: {it.get('affiliation')}")
+        for m in it.get("members") or []:
+            mslug = slugify(m)
+            if mslug:
+                member_slugs.setdefault(mslug, []).append(fname)
+
+    designer_slugs = set()
+    for idx, it in enumerate(items, start=1):
+        if "designer" not in (it.get("categories") or []):
+            continue
+        item_id = it.get("id") or f"sira-{idx}"
+        name = (it.get("name") or "").strip()
+        slug = slugify(name)
+        if not slug:
+            continue
+        designer_slugs.add(slug)
+        aff = (it.get("affiliation") or "").strip()
+        if aff and aff not in foundries:
+            suggestion = foundry_by_slug.get(slugify(aff))
+            hint = f" (Bunu mu demek istediniz: '{suggestion}'?)" if suggestion else ""
+            errors.append(f"[{item_id}] 'affiliation' ('{aff}') hiçbir yazıevi adıyla eşleşmiyor.{hint}")
+        elif aff and slug not in {slugify(m) for m in foundries[aff].get("members") or []}:
+            warnings.append(f"[{item_id}] '{name}', '{aff}' yazıevinin 'members' listesinde yok.")
+        elif not aff and slug in member_slugs:
+            warnings.append(f"[{item_id}] '{name}' {', '.join(member_slugs[slug])} ekibinde yer alıyor ancak 'affiliation' alanı boş.")
+
+    for fname, f in foundries.items():
+        unlisted_members = [m for m in f.get("members") or [] if slugify(m) not in designer_slugs]
+        if unlisted_members:
+            info_messages.append(f"{fname}: ayrı tasarımcı kartı olmayan üyeler: {', '.join(unlisted_members)}")
+
+
 def run_check():
     """data/index.json dosyasını şema ve tutarlılık kurallarına göre doğrular."""
     if not os.path.exists(DATA_FILE):
@@ -572,7 +619,10 @@ def run_check():
         if "designer" in item:
             errors.append(f"[{item_id}] Eski 'designer' anahtarı mevcut olmamalıdır.")
 
-    # 4. index.html Schema.org (JSON-LD) denetimi
+    # 4. Yazıevi üyeleri ve affiliation çapraz denetimi
+    check_member_affiliations(items, errors, warnings, info_messages)
+
+    # 5. index.html Schema.org (JSON-LD) denetimi
     if os.path.exists("index.html"):
         try:
             with open("index.html", "r", encoding="utf-8") as hf:
