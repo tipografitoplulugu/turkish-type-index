@@ -38,7 +38,7 @@ IMAGE_JPEG_QUALITY = 82
 
 def get_clean_domain(url):
     try:
-        return urlparse(url).netloc.replace("www.", "").lower()
+        return urlparse(url).netloc.lower().removeprefix("www.")
     except Exception:
         return ""
 
@@ -49,35 +49,42 @@ def normalize_url(url):
         return ""
     try:
         p = urlparse(url.lower().strip())
-        netloc = p.netloc.replace("www.", "")
+        netloc = p.netloc.removeprefix("www.")
         path = p.path.rstrip("/")
         return f"{netloc}{path}"
     except Exception:
         return url.lower().strip().rstrip("/")
 
 
+def domain_matches(domain, target):
+    return domain == target or domain.endswith("." + target)
+
+
 def detect_platform(url):
     domain = get_clean_domain(url)
-    if "myfonts.com" in domain:
+    if domain_matches(domain, "myfonts.com"):
         return "MyFonts"
-    elif "behance.net" in domain:
+    elif domain_matches(domain, "behance.net"):
         return "Behance"
-    elif "creativemarket.com" in domain:
+    elif domain_matches(domain, "creativemarket.com"):
         return "Creative Market"
-    elif "fonts.google.com" in domain:
+    elif domain_matches(domain, "fonts.google.com"):
         return "Google Fonts"
-    elif "gmk.org.tr" in domain:
+    elif domain_matches(domain, "gmk.org.tr"):
         return "GMK Sergi"
     return "Web Sitesi"
 
 
 def slugify(text):
+    text = unicodedata.normalize("NFC", text or "")
     tr_map = {
         "ı": "i", "İ": "i", "ğ": "g", "Ğ": "g", "ü": "u", "Ü": "u",
         "ş": "s", "Ş": "s", "ö": "o", "Ö": "o", "ç": "c", "Ç": "c"
     }
     for tr_char, en_char in tr_map.items():
         text = text.replace(tr_char, en_char)
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(c for c in text if not unicodedata.combining(c))
     text = text.lower().strip()
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
 
@@ -173,11 +180,26 @@ def optimize_and_save_image(raw_bytes, target_path_no_ext, preferred_ext="jpg"):
     return out_path
 
 
+def resolve_local_image_path(raw_source):
+    """Terminale sürüklenen yollardaki tırnak, ~ ve kaçış karakterlerini temizler."""
+    cleaned = raw_source.strip()
+    if len(cleaned) >= 2 and cleaned[0] == cleaned[-1] and cleaned[0] in ("'", '"'):
+        cleaned = cleaned[1:-1].strip()
+    expanded = os.path.expanduser(cleaned)
+    if os.path.isfile(expanded):
+        return expanded
+    unescaped = os.path.expanduser(re.sub(r"\\(.)", r"\1", cleaned))
+    if os.path.isfile(unescaped):
+        return unescaped
+    return expanded
+
+
 def download_or_copy_image(source, target_index):
     os.makedirs(THUMBNAILS_DIR, exist_ok=True)
     if not source:
         return None
 
+    source = source.strip()
     target_base = f"{THUMBNAILS_DIR}/item_{target_index:02d}"
 
     # URL mi yoksa yerel dosya yolu mu?
@@ -199,10 +221,12 @@ def download_or_copy_image(source, target_index):
         except Exception as e:
             print(f"  ⚠ Görsel indirilemedi ({e}), boş geçilecek.")
             return None
-    elif os.path.isfile(source):
+
+    local_path = resolve_local_image_path(source)
+    if os.path.isfile(local_path):
         try:
-            ext = os.path.splitext(source)[1].lstrip(".").lower() or "jpg"
-            with open(source, "rb") as src_f:
+            ext = os.path.splitext(local_path)[1].lstrip(".").lower() or "jpg"
+            with open(local_path, "rb") as src_f:
                 content = src_f.read()
             filename = optimize_and_save_image(content, target_base, preferred_ext=ext)
             if filename:
@@ -213,6 +237,8 @@ def download_or_copy_image(source, target_index):
         except Exception as e:
             print(f"  ⚠ Görsel kopyalanamadı ({e}), boş geçilecek.")
             return None
+
+    print(f"  ⚠ Yerel görsel dosyası bulunamadı ({local_path}), boş geçilecek.")
     return None
 
 
@@ -374,11 +400,20 @@ def update_sitemap_lastmod(data):
         return
     with open("sitemap.xml", "r", encoding="utf-8") as f:
         sitemap_content = f.read()
-    pattern = re.compile(r'(<lastmod>)(.*?)(</lastmod>)')
-    if pattern.search(sitemap_content):
-        new_content = pattern.sub(lambda m: f"{m.group(1)}{updated_at_raw}{m.group(3)}", sitemap_content)
-        with open("sitemap.xml", "w", encoding="utf-8") as f:
-            f.write(new_content)
+    target_url = re.escape("https://tipografitoplulugu.github.io/turkish-type-index/")
+    url_pattern = re.compile(
+        rf'(<url>\s*<loc>{target_url}</loc>.*?<lastmod>)(.*?)(</lastmod>)',
+        re.DOTALL
+    )
+    if url_pattern.search(sitemap_content):
+        new_content = url_pattern.sub(lambda m: f"{m.group(1)}{updated_at_raw}{m.group(3)}", sitemap_content, count=1)
+    else:
+        pattern = re.compile(r'(<lastmod>)(.*?)(</lastmod>)')
+        if not pattern.search(sitemap_content):
+            return
+        new_content = pattern.sub(lambda m: f"{m.group(1)}{updated_at_raw}{m.group(3)}", sitemap_content, count=1)
+    with open("sitemap.xml", "w", encoding="utf-8") as f:
+        f.write(new_content)
 
 
 def update_index_html_jsonld(data=None):
@@ -399,23 +434,23 @@ def update_index_html_jsonld(data=None):
     jsonld_str = jsonld_str.replace("</", "<\\/")
 
     with open("index.html", "r", encoding="utf-8") as f:
-        html = f.read()
+        html_text = f.read()
 
     pattern = re.compile(
         r'(<script type="application/ld\+json" id="schema-jsonld">)(.*?)(</script>)',
         re.DOTALL
     )
 
-    if pattern.search(html):
+    if pattern.search(html_text):
         # Şablon sorunlarını ve kaçış karakteri bozulmalarını önlemek için lambda kullanılır
-        new_html = pattern.sub(lambda m: f"{m.group(1)}\n{jsonld_str}\n  {m.group(3)}", html)
+        new_html = pattern.sub(lambda m: f"{m.group(1)}\n{jsonld_str}\n  {m.group(3)}", html_text)
     else:
         target = '  <!-- Preconnect Fonts -->'
         block = f'  <!-- Schema.org Structured Data (JSON-LD) -->\n  <script type="application/ld+json" id="schema-jsonld">\n{jsonld_str}\n  </script>\n\n'
-        if target in html:
-            new_html = html.replace(target, block + target)
+        if target in html_text:
+            new_html = html_text.replace(target, block + target)
         else:
-            new_html = html.replace('</head>', f'{block}</head>')
+            new_html = html_text.replace('</head>', f'{block}</head>')
 
     # Noscript listesi senkronizasyonu
     new_html = update_index_html_noscript(new_html, data)
@@ -467,7 +502,7 @@ def check_member_affiliations(items, errors, warnings, info_messages):
             hint = f" (Bunu mu demek istediniz: '{suggestion}'?)" if suggestion else ""
             errors.append(f"[{item_id}] 'affiliation' ('{aff}') hiçbir yazıevi adıyla eşleşmiyor.{hint}")
         elif aff and slug not in {slugify(m) for m in foundries[aff].get("members") or []}:
-            warnings.append(f"[{item_id}] '{name}', '{aff}' yazıevinin 'members' listesinde yok.")
+            errors.append(f"[{item_id}] '{name}', '{aff}' yazıevinin 'members' listesinde yok.")
         elif not aff and slug in member_slugs:
             warnings.append(f"[{item_id}] '{name}' {', '.join(member_slugs[slug])} ekibinde yer alıyor ancak 'affiliation' alanı boş.")
 
@@ -510,8 +545,9 @@ def run_check():
         errors.append(f"top-level 'designers_count' ({designers_count}) ile tasarımcı sayısı ({actual_designers}) eşleşmiyor.")
     if foundries_count != actual_foundries:
         errors.append(f"top-level 'foundries_count' ({foundries_count}) ile yazıevi sayısı ({actual_foundries}) eşleşmiyor.")
-    if (designers_count + foundries_count) != total_count:
-        errors.append(f"designers_count ({designers_count}) + foundries_count ({foundries_count}) != total_count ({total_count})")
+    if all(type(v) is int for v in (designers_count, foundries_count, total_count)):
+        if (designers_count + foundries_count) != total_count:
+            errors.append(f"designers_count ({designers_count}) + foundries_count ({foundries_count}) != total_count ({total_count})")
 
     # 2. Tekillik (id, index, link) denetimi
     seen_ids = set()
@@ -633,7 +669,7 @@ def run_check():
     # 4. Yazıevi üyeleri ve affiliation çapraz denetimi
     check_member_affiliations(items, errors, warnings, info_messages)
 
-    # 5. index.html Schema.org (JSON-LD) denetimi
+    # 5. index.html Schema.org (JSON-LD) ve noscript denetimi
     if os.path.exists("index.html"):
         try:
             with open("index.html", "r", encoding="utf-8") as hf:
@@ -647,6 +683,7 @@ def run_check():
                     errors.append(f"index.html JSON-LD @context geçersiz: {schema_doc.get('@context')}")
                 graph = schema_doc.get("@graph", [])
                 collection_page = next((n for n in graph if n.get("@type") == "CollectionPage"), None)
+                count_mismatch = False
                 if not collection_page:
                     errors.append("index.html JSON-LD içinde CollectionPage düğümü bulunamadı.")
                 else:
@@ -657,14 +694,21 @@ def run_check():
                         errors.append(f"index.html JSON-LD CollectionPage inLanguage 'tr' olmalıdır. Mevcut: {collection_page.get('inLanguage')}")
                     pub = collection_page.get("publisher", {})
                     if pub.get("@type") != "Organization" or pub.get("name") != "Türkçe Tipografi Topluluğu":
-                        errors.append(f"index.html JSON-LD CollectionPage publisher 'Türkçe Tipografi Topluluğu' Organizasyonu olmalıdır.")
+                        errors.append("index.html JSON-LD CollectionPage publisher 'Türkçe Tipografi Topluluğu' Organizasyonu olmalıdır.")
                     item_list = collection_page.get("mainEntity", {})
                     num_items = item_list.get("numberOfItems")
                     elements = item_list.get("itemListElement", [])
                     if num_items != actual_total or len(elements) != actual_total:
+                        count_mismatch = True
                         errors.append(f"index.html JSON-LD içindeki kayıt sayısı ({num_items}) ile index.json ({actual_total}) uyuşmuyor. 'python3 add.py --update-jsonld' çalıştırın.")
+                if not count_mismatch and schema_doc != generate_jsonld(data):
+                    errors.append("index.html JSON-LD içeriği index.json ile uyuşmuyor. 'python3 add.py --update-jsonld' çalıştırın.")
+
+            nm = re.search(r'<!-- NOSCRIPT:START -->.*?<!-- NOSCRIPT:END -->', html_content, re.DOTALL)
+            if not nm or nm.group(0).strip() != generate_noscript_block(data).strip():
+                errors.append("index.html noscript listesi index.json ile uyuşmuyor. 'python3 add.py --update-jsonld' çalıştırın.")
         except Exception as e:
-            errors.append(f"index.html JSON-LD doğrulanırken hata oluştu: {e}")
+            errors.append(f"index.html JSON-LD/noscript doğrulanırken hata oluştu: {e}")
 
     # Raporlama
     if info_messages:
@@ -686,7 +730,7 @@ def run_check():
     else:
         print(f"\n✓ Tüm denetimler başarıyla geçti ({actual_total} kayıt doğrulandı: "
               f"{actual_designers} Tasarımcı, {actual_foundries} Yazıevi).")
-        print(f"  • index.html Schema.org (JSON-LD) yapılandırılmış verisi doğrulandı ({actual_total} kayıt).\n")
+        print(f"  • index.html Schema.org (JSON-LD) ve noscript içeriği doğrulandı ({actual_total} kayıt).\n")
         sys.exit(0)
 
 
@@ -897,18 +941,16 @@ def main():
         if not link.startswith("http://") and not link.startswith("https://"):
             link = "https://" + link
 
-        # Yinelenen link kontrolü (domain + path bazında)
+        # Yinelenen link kontrolü (--check kuralıyla uyumlu: her kayıt benzersiz bir URL'ye sahip olmalı)
         norm_new_link = normalize_url(link)
         existing_link_match = next(
             (it for it in items if normalize_url(it.get("link", "")) == norm_new_link),
             None
         )
         if existing_link_match:
-            print(f"  ⚠ Uyarı: Bu bağlantı adresi ('{existing_link_match['link']}') zaten '{existing_link_match['name']}' kaydında mevcut (ID: {existing_link_match['id']}).")
-            confirm = input("    Yine de devam etmek istiyor musunuz? (e/h) [Varsayılan: h]: ").strip().lower()
-            if confirm not in ["e", "evet", "y", "yes"]:
-                print("    Lütfen farklı bir bağlantı adresi girin.")
-                continue
+            print(f"  ⚠ Hata: Bu bağlantı adresi ('{existing_link_match['link']}') zaten '{existing_link_match['name']}' kaydında mevcut (ID: {existing_link_match['id']}).")
+            print("    Her kayıt benzersiz bir bağlantıya sahip olmalıdır; lütfen farklı bir bağlantı adresi girin.")
+            continue
         break
 
     # 5. Görsel (isteğe bağlı)
@@ -919,6 +961,11 @@ def main():
     domain = get_clean_domain(link)
     platform = detect_platform(link)
     slug = slugify(name)
+    while not slug:
+        manual_slug = input("\n  ⚠ İsimden geçerli Latin slug üretilemedi. ID için ASCII slug girin (örn. ornek-tasarimci): ").strip()
+        slug = slugify(manual_slug)
+        if not slug:
+            print("  Lütfen yalnızca Latin harf ve rakamlardan oluşan bir slug girin.")
     item_id = f"{next_index:02d}-{slug}"
 
     new_item = {
