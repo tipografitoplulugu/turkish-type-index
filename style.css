@@ -346,7 +346,7 @@ mark.search-hit {
 .footer-content {
   display: flex;
   flex-direction: column;
-  gap: .65rem;
+  gap: 1.15rem;
 }
 
 .footer-top-row {
@@ -365,7 +365,7 @@ mark.search-hit {
 .footer-bottom-row {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: flex-end;
 }
 
 .footer-credit {
@@ -1813,7 +1813,7 @@ mark.search-hit {
   }
 
   .footer-content {
-    gap: .75rem;
+    gap: 1rem;
   }
 
   .footer-top-row {
