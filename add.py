@@ -20,7 +20,7 @@ import subprocess
 import sys
 import unicodedata
 from datetime import datetime
-from urllib.parse import urlparse
+from urllib.parse import urlparse, parse_qsl, urlencode
 import urllib.request
 
 try:
@@ -44,14 +44,17 @@ def get_clean_domain(url):
 
 
 def normalize_url(url):
-    """URL'yi karşılaştırma için normalize eder (protokol ve www temizlenir, sondaki eğik çizgi kaldırılır)."""
+    """URL'yi karşılaştırma için normalize eder (protokol, www ve izleme parametreleri temizlenir; anlamlı sorgular korunur)."""
     if not url:
         return ""
     try:
         p = urlparse(url.lower().strip())
         netloc = p.netloc.removeprefix("www.")
         path = p.path.rstrip("/")
-        return f"{netloc}{path}"
+        query = sorted((k, v) for k, v in parse_qsl(p.query)
+                       if not k.startswith(("utm_", "fbclid", "gclid")))
+        q = urlencode(query)
+        return f"{netloc}{path}" + (f"?{q}" if q else "")
     except Exception:
         return url.lower().strip().rstrip("/")
 

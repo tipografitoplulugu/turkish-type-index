@@ -332,7 +332,16 @@
         const u = new URL(s.startsWith('http://') || s.startsWith('https://') ? s : 'https://' + s);
         const host = u.hostname.replace(/^www\./, '').toLowerCase();
         const path = u.pathname.replace(/\/+$/, '').toLowerCase();
-        return host + path;
+        const params = [];
+        for (const [rawKey, rawVal] of u.searchParams.entries()) {
+          const k = rawKey.toLowerCase();
+          if (!rawVal) continue;
+          if (k.startsWith('utm_') || k.startsWith('fbclid') || k.startsWith('gclid')) continue;
+          params.push([k, rawVal.toLowerCase()]);
+        }
+        params.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0)));
+        const q = new URLSearchParams(params).toString();
+        return host + path + (q ? '?' + q : '');
       } catch (e) {
         return url.trim().toLowerCase();
       }
