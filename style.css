@@ -346,14 +346,15 @@ mark.search-hit {
 .footer-content {
   display: flex;
   flex-direction: column;
-  gap: .5rem;
+  gap: .65rem;
 }
 
 .footer-top-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 1rem 1.5rem;
+  gap: .5rem 1.5rem;
+  flex-wrap: wrap;
 }
 
 .footer-name {
@@ -363,13 +364,15 @@ mark.search-hit {
 
 .footer-bottom-row {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem 1.5rem;
-  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
 }
 
 .footer-credit {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .5rem;
   color: var(--muted);
   font-size: .78rem;
   line-height: 1.5;
@@ -389,6 +392,7 @@ mark.search-hit {
   display: flex;
   align-items: baseline;
   justify-content: flex-end;
+  flex-wrap: wrap;
   gap: .5rem;
   font-size: .78rem;
   line-height: 1.5;
