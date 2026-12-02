@@ -1,7 +1,7 @@
 {
   "title": "Yazı Tasarımcıları ve Yazıevleri",
   "subtitle": "Türkiye’den yazı tasarımcılarını ve yazıevlerini bir araya getiren açık dizin.",
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-02",
   "total_count": 45,
   "designers_count": 42,
   "foundries_count": 3,
@@ -440,12 +440,12 @@
       "category_labels": [
         "Yazı Tasarımcısı"
       ],
-      "link": "https://tanerardali.com/",
-      "domain": "tanerardali.com",
+      "link": "https://www.taf-studio.com/",
+      "domain": "taf-studio.com",
       "platform": "Web Sitesi",
       "image": "assets/thumbnails/item_23.jpg",
       "dropmark_id": 30453001,
-      "brand": null,
+      "brand": "TAF STUDIO",
       "members": null,
       "affiliation": null
     },
