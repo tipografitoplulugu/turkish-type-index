@@ -775,6 +775,32 @@ def optimize_all_thumbnails():
     print("-" * 60 + "\n")
 
 
+def ask_affiliation(items, person_name):
+    """Mevcut yazıevlerinden bağlı olunan yazıevini seçtirir; kişi üye listesinde geçiyorsa onu varsayılan yapar."""
+    foundries = sorted(
+        (it for it in items if "foundry" in (it.get("categories") or [])),
+        key=lambda x: tr_sort_key(x.get("name", ""))
+    )
+    if not foundries:
+        return None
+    person_slug = slugify(person_name)
+    default = "0"
+    print("   Bağlı olduğu yazıevi:")
+    for i, f in enumerate(foundries, 1):
+        is_member = bool(person_slug) and person_slug in {slugify(m) for m in f.get("members") or []}
+        if is_member:
+            default = str(i)
+        print(f"   [{i}] {f['name']}{'  (üye listesinde bulundu)' if is_member else ''}")
+    print("   [0] Yok")
+    while True:
+        choice = input(f"   Seçiminiz [Varsayılan: {default}]: ").strip() or default
+        if choice == "0":
+            return None
+        if choice.isascii() and choice.isdigit() and 1 <= int(choice) <= len(foundries):
+            return foundries[int(choice) - 1]["name"]
+        print("  Lütfen listeden bir numara seçin.")
+
+
 def main():
     if len(sys.argv) > 1:
         arg = sys.argv[1]
@@ -860,8 +886,7 @@ def main():
         brand_raw = input("\n3. Marka adı (varsa, yoksa Enter): ").strip()
         brand = brand_raw if brand_raw else None
 
-        affiliation_raw = input("   Bağlı olduğu yazıevi (varsa, yoksa Enter): ").strip()
-        affiliation = affiliation_raw if affiliation_raw else None
+        affiliation = ask_affiliation(items, name)
 
     # 4. Web Sitesi / Bağlantı
     while True:
