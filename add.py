@@ -18,6 +18,7 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 from datetime import datetime
 from urllib.parse import urlparse
 import urllib.request
@@ -310,6 +311,16 @@ def format_turkish_date(date_str):
         return date_str
 
 
+TR_ALPHABET = " 0123456789abcçdefgğhıijklmnoöpqrsştuüvwxyz"
+TR_ORDER = {c: i for i, c in enumerate(TR_ALPHABET)}
+
+
+def tr_sort_key(text):
+    text = unicodedata.normalize("NFC", text or "")
+    text = text.replace("İ", "i").replace("I", "ı").lower()
+    return [TR_ORDER.get(c, 100 + ord(c)) for c in text]
+
+
 def generate_noscript_block(data):
     items = data.get("items", [])
     lines = [
@@ -319,7 +330,7 @@ def generate_noscript_block(data):
         '              <p style="margin: 0 0 1.25rem; font-size: .88rem; color: var(--muted); line-height: 1.6;">Arama, filtreleme ve interaktif vitrin/liste görünümü için lütfen tarayıcınızda JavaScript\'i etkinleştirin. Aşağıda dizindeki tüm yazı tasarımcıları ve yazıevlerinin bağlantı listesi yer almaktadır:</p>',
         '              <ul class="noscript-list" style="margin: 0; padding-left: 1.25rem; line-height: 1.85; font-size: .95rem;">'
     ]
-    for it in sorted(items, key=lambda x: x.get("name", "").lower()):
+    for it in sorted(items, key=lambda x: tr_sort_key(x.get("name", ""))):
         name = html.escape(it.get("name", ""))
         link = html.escape(it.get("link", ""))
         label = html.escape((it.get("category_labels") or [""])[0])
