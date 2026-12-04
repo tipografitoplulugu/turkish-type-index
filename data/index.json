@@ -1,9 +1,9 @@
 {
   "title": "Yazı Tasarımcıları ve Yazıevleri",
   "subtitle": "Türkiye’den yazı tasarımcılarını ve yazıevlerini bir araya getiren açık dizin.",
-  "updated_at": "2026-12-02",
-  "total_count": 45,
-  "designers_count": 42,
+  "updated_at": "2026-12-04",
+  "total_count": 44,
+  "designers_count": 41,
   "foundries_count": 3,
   "items": [
     {
@@ -81,25 +81,6 @@
       "platform": "Web Sitesi",
       "image": "assets/thumbnails/item_04.jpg",
       "dropmark_id": 35725871,
-      "brand": null,
-      "members": null,
-      "affiliation": null
-    },
-    {
-      "id": "05-christopher-colak",
-      "index": 5,
-      "name": "Christopher Çolak",
-      "categories": [
-        "designer"
-      ],
-      "category_labels": [
-        "Yazı Tasarımcısı"
-      ],
-      "link": "https://sergi.gmk.org.tr/?author=723",
-      "domain": "sergi.gmk.org.tr",
-      "platform": "GMK Sergi",
-      "image": "assets/thumbnails/item_05.jpg",
-      "dropmark_id": 34688082,
       "brand": null,
       "members": null,
       "affiliation": null
