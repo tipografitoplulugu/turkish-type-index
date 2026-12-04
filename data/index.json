@@ -2,8 +2,8 @@
   "title": "Yazı Tasarımcıları ve Yazıevleri",
   "subtitle": "Türkiye’den yazı tasarımcılarını ve yazıevlerini bir araya getiren açık dizin.",
   "updated_at": "2026-12-04",
-  "total_count": 44,
-  "designers_count": 41,
+  "total_count": 43,
+  "designers_count": 40,
   "foundries_count": 3,
   "items": [
     {
@@ -293,25 +293,6 @@
       "platform": "MyFonts",
       "image": "assets/thumbnails/item_16.jpg",
       "dropmark_id": 32694309,
-      "brand": null,
-      "members": null,
-      "affiliation": null
-    },
-    {
-      "id": "17-anil-aykan",
-      "index": 17,
-      "name": "Anıl Aykan",
-      "categories": [
-        "designer"
-      ],
-      "category_labels": [
-        "Yazı Tasarımcısı"
-      ],
-      "link": "https://www.anilaykan.com/phd",
-      "domain": "anilaykan.com",
-      "platform": "Web Sitesi",
-      "image": "assets/thumbnails/item_17.jpg",
-      "dropmark_id": 32426501,
       "brand": null,
       "members": null,
       "affiliation": null

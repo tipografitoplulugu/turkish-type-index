@@ -12,7 +12,7 @@
 Dizine dahil edilecek kişi ve kurumların aşağıdaki temel ölçütleri karşılaması beklenir:
 
 1. **Coğrafi ve Kültürel Bağ:** Türkiye menşeli olmak veya Türkiye tipografi ekosistemiyle doğrudan bağı bulunmak.
-2. **Özgün Üretim:** Orijinal, erişilebilir ve yayınlanmış/satışta olan en az bir yazı tasarımına sahip olmak.
+2. **Yayımlanmış Üretim:** Yayımlanmış veya bir kurum için üretilip kullanıma sunulmuş en az bir özgün yazıyüzüne sahip olmak. Ücretli ya da ücretsiz olarak satın alma, indirme, abonelik veya lisans talebi yoluyla hâlen edinilebilen yazıyüzleri "yayımlanmış" sayılır. Kuruma özel yazıyüzlerinde genel erişim şartı aranmaz ancak kullanımın ve tasarımcının katkısının herkese açık bir kaynaktan doğrulanabilmesi gerekir. Logo gibi sınırlı harfleme çalışmaları ve yalnızca konsept olarak kalan tasarımlar bu ölçütü karşılamaz.
 3. **Doğrudan ve Geçerli Bağlantı:** Tasarımcının veya yazıevinin tipografi portfolyosuna, font satış platformuna (MyFonts, Creative Market, Google Fonts, Type Network vb.) ya da kişisel/kurumsal internet sitesine doğrudan yönlendiren güncel ve çalışan bir bağlantı (tercihen HTTPS).
 4. **Yazıevleri İçin Kurumsal Şart:** Yazıevi (*type foundry*) kategorisindeki kayıtların en az iki aktif tasarımcı/kurucu üye bilgisi içermesi zorunludur. Bir yazıevinin üyeleri, yazıevinden bağımsız kendilerine ait ayrı bir kişisel portfolyo veya web sitesi bağlantısına sahiplerse ayrıca yazı tasarımcısı olarak (`affiliation` bilgisiyle) listelenebilir; ayrı bağlantısı olmayan üyeler yalnızca ilgili yazıevi kaydının ekip listesinde yer alır.
 5. **Açık Standartlar ve Telif:** Üretilen yazıyüzlerinin telif ve lisanslama standartlarına uygun, özgün tasarımlar olması gerekmektedir.
