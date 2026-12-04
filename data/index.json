@@ -2,8 +2,8 @@
   "title": "Yazı Tasarımcıları ve Yazıevleri",
   "subtitle": "Türkiye’den yazı tasarımcılarını ve yazıevlerini bir araya getiren açık dizin.",
   "updated_at": "2026-12-04",
-  "total_count": 43,
-  "designers_count": 40,
+  "total_count": 44,
+  "designers_count": 41,
   "foundries_count": 3,
   "items": [
     {
@@ -829,6 +829,25 @@
       "image": "assets/thumbnails/item_47.jpg",
       "dropmark_id": null,
       "brand": "Tiga Type",
+      "members": null,
+      "affiliation": null
+    },
+    {
+      "id": "48-mehmet-gozetlik",
+      "index": 48,
+      "name": "Mehmet Gözetlik",
+      "categories": [
+        "designer"
+      ],
+      "category_labels": [
+        "Yazı Tasarımcısı"
+      ],
+      "link": "https://www.antreposhop.com/category/fonts",
+      "domain": "antreposhop.com",
+      "platform": "Web Sitesi",
+      "image": "assets/thumbnails/item_48.jpg",
+      "dropmark_id": null,
+      "brand": "Antrepo",
       "members": null,
       "affiliation": null
     }
