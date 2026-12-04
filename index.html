@@ -662,7 +662,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
-  <script src="i18n.js?v=20261204c"></script>
+  <script src="i18n.js?v=20261204d"></script>
 
   <!-- Instant Theme Setup to prevent FOUC -->
   <script>
@@ -733,8 +733,9 @@
         </div>
 
         <div class="dizin-hero-bottom">
-          <p class="dizin-hero-copy" data-i18n="page.description">
-            Türkiye’den yazı tasarımcılarını ve yazıevlerini bir araya getiren açık dizin. Listede yer almak için en az bir yazıyüzünüzün yayımlanmış olması gerekir.
+          <p class="dizin-hero-copy">
+            <span data-i18n="page.description">Türkiye’den yazı tasarımcılarını ve yazıevlerini bir araya getiren açık dizin. Dizine kayıt için belirli ölçütlerin karşılanması gerekir.</span>
+            <a href="https://github.com/tipografitoplulugu/turkish-type-index/blob/main/README.md#dahil-olma-%C3%B6l%C3%A7%C3%BCtleri" data-i18n="criteria.link" data-i18n-href="criteria.url">Dahil olma ölçütlerini okuyun</a>.
           </p>
           <div class="hero-updated-at" id="hero-updated-at" data-i18n="hero.updatedAt" data-i18n-date="2026-12-04">Son güncelleme: 4 Aralık 2026</div>
         </div>
@@ -745,7 +746,10 @@
           <div class="suggest-dialog-heading">
             <div>
               <h2 id="suggest-entry-title" data-i18n="suggest.dialog.title">Dizine yeni kayıt öner</h2>
-              <p id="suggest-entry-intro" data-i18n="suggest.dialog.intro">En az bir yayımlanmış yazıyüzü bulunan tasarımcı veya yazıevlerini önerebilirsiniz. Gönder düğmesi, bilgileri e-posta taslağı olarak hazırlar.</p>
+              <p id="suggest-entry-intro">
+                <span data-i18n="suggest.dialog.intro">Önerilen kayıtların dizinin dahil olma ölçütlerini karşılaması gerekir. Gönder düğmesi, bilgileri e-posta taslağı olarak hazırlar.</span>
+                <a href="https://github.com/tipografitoplulugu/turkish-type-index/blob/main/README.md#dahil-olma-%C3%B6l%C3%A7%C3%BCtleri" target="_blank" rel="noopener noreferrer" aria-label="Dahil olma ölçütlerini okuyun (yeni sekmede açılır)" data-i18n="criteria.link" data-i18n-href="criteria.url" data-i18n-aria-label="criteria.linkNewTab">Dahil olma ölçütlerini okuyun</a>.
+              </p>
             </div>
             <button type="button" class="suggest-dialog-close" id="suggest-entry-close" aria-label="Formu kapat" data-i18n-aria-label="suggest.close">&times;</button>
           </div>

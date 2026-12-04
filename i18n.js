@@ -18,11 +18,14 @@
       "theme.toDark": "Koyu moda geç",
       "hero.eyebrow": "DİZİN",
       "page.title": "Yazı Tasarımcıları ve Yazıevleri",
-      "page.description": "Türkiye’den yazı tasarımcılarını ve yazıevlerini bir araya getiren açık dizin. Listede yer almak için en az bir yazıyüzünüzün yayımlanmış olması gerekir.",
+      "page.description": "Türkiye’den yazı tasarımcılarını ve yazıevlerini bir araya getiren açık dizin. Dizine kayıt için belirli ölçütlerin karşılanması gerekir.",
+      "criteria.link": "Dahil olma ölçütlerini okuyun",
+      "criteria.linkNewTab": "Dahil olma ölçütlerini okuyun (yeni sekmede açılır)",
+      "criteria.url": "https://github.com/tipografitoplulugu/turkish-type-index/blob/main/README.md#dahil-olma-%C3%B6l%C3%A7%C3%BCtleri",
       "hero.suggest": "Kayıt Öner",
       "hero.suggestTitle": "Dizine yeni bir yazı tasarımcısı veya yazıevi önerin",
       "suggest.dialog.title": "Dizine yeni kayıt öner",
-      "suggest.dialog.intro": "En az bir yayımlanmış yazıyüzü bulunan tasarımcı veya yazıevlerini önerebilirsiniz. Gönder düğmesi, bilgileri e-posta taslağı olarak hazırlar.",
+      "suggest.dialog.intro": "Önerilen kayıtların dizinin dahil olma ölçütlerini karşılaması gerekir. Gönder düğmesi, bilgileri e-posta taslağı olarak hazırlar.",
       "suggest.field.type": "Kayıt türü *",
       "suggest.field.name": "İsim veya yazıevi adı *",
       "suggest.field.url": "Yazıyüzünün yayımlandığı site veya portfolyo bağlantısı *",
@@ -180,11 +183,14 @@
       "theme.toDark": "Switch to dark mode",
       "hero.eyebrow": "DIRECTORY",
       "page.title": "Type Designers & Type Foundries",
-      "page.description": "An open directory bringing together type designers and type foundries from Türkiye. Listing requires at least one published typeface.",
+      "page.description": "An open directory bringing together type designers and type foundries from Türkiye. Entries must meet certain criteria.",
+      "criteria.link": "Read the inclusion criteria",
+      "criteria.linkNewTab": "Read the inclusion criteria (opens in a new tab)",
+      "criteria.url": "https://github.com/tipografitoplulugu/turkish-type-index/blob/main/README.en.md#inclusion-criteria",
       "hero.suggest": "Suggest an Entry",
       "hero.suggestTitle": "Open the form to suggest a type designer or type foundry",
       "suggest.dialog.title": "Suggest a directory entry",
-      "suggest.dialog.intro": "You can suggest designers or type foundries with at least one published typeface. The button prepares an email draft with your details.",
+      "suggest.dialog.intro": "Suggested entries must meet the directory's inclusion criteria. The button prepares an email draft with your details.",
       "suggest.field.type": "Entry type *",
       "suggest.field.name": "Name or foundry name *",
       "suggest.field.url": "Website or portfolio URL *",
@@ -411,6 +417,9 @@
     });
     root.querySelectorAll("[data-i18n-alt]").forEach((element) => {
       element.setAttribute("alt", t(element.dataset.i18nAlt, language));
+    });
+    root.querySelectorAll("[data-i18n-href]").forEach((element) => {
+      element.setAttribute("href", t(element.dataset.i18nHref, language));
     });
     updateLanguageSwitchers(language);
   }
