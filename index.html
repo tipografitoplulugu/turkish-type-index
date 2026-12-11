@@ -680,8 +680,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css">
-  <script src="i18n.js?v=20261204d"></script>
+  <link rel="stylesheet" href="style.css?v=20261211">
+  <script src="i18n.js?v=20261211"></script>
 
   <!-- Instant Theme Setup to prevent FOUC -->
   <script>
@@ -964,46 +964,54 @@
       </div>
     </main>
 
-    <hr class="hero-rule">
-
     <!-- Footer -->
     <footer class="archive-footer" aria-label="Alt bilgi" data-i18n-aria-label="footer.label">
-      <div class="footer-content">
-        <div class="footer-top-row">
-          <div class="footer-credit">
-            <span class="footer-name">Türkçe Tipografi Topluluğu</span>
-            <span aria-hidden="true">·</span>
-            <a href="https://tipografitoplulugu.github.io/bulten-arsivi/" data-i18n="footer.archive">Tipografi Bülteni Arşivi</a>
-          </div>
-          <div class="footer-actions">
-            <a href="mailto:tipografitoplulugu@gmail.com" data-i18n="footer.contact">Görüş, öneri ve düzeltme talepleri için bize ulaşın.</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://tipografi.substack.com/" target="_blank" rel="noopener noreferrer" data-i18n="footer.subscribe">Bültene Abone Ol</a>
-          </div>
+      <div class="footer-main">
+        <div class="footer-brand">
+          <p class="footer-brand-title" data-i18n="page.title">Yazı Tasarımcıları ve Yazıevleri</p>
+          <p class="footer-brand-desc" data-i18n="footer.desc">Türkçe Tipografi Topluluğu tarafından hazırlanan, Türkiye’den yazı tasarımcılarını ve yazıevlerini bir araya getiren açık dizin.</p>
+          <a class="footer-contact-link" href="mailto:tipografitoplulugu@gmail.com"><span data-i18n="footer.contact">Görüş ve önerileriniz için bize ulaşın</span> <span aria-hidden="true">→</span></a>
         </div>
 
-        <div class="footer-bottom-row">
-          <nav class="footer-social" aria-label="Sosyal medya bağlantıları" data-i18n-aria-label="footer.social">
-            <a href="https://www.facebook.com/tipografi/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M13.6 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6H17V3.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.3v2.4H7.8v3.2h2.7V21z"/></svg>
-            </a>
-            <a href="https://x.com/tipografi" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.1l7.3-8.4L2.7 2h6.4l4.4 5.9L18.9 2zm-1.1 17.8h1.7L8.4 4.1H6.6z"/></svg>
-            </a>
-            <a href="https://www.instagram.com/tipografitoplulugu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect class="icon-stroke" x="3.2" y="3.2" width="17.6" height="17.6" rx="5.1"/><circle class="icon-stroke" cx="12" cy="12" r="4.1"/><circle class="icon-fill" cx="17.7" cy="6.6" r="1.1"/></svg>
-            </a>
-            <a href="https://www.youtube.com/@tipografi" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path d="m9.6 15.8 6.2-3.8-6.2-3.8z" fill="var(--paper)"/></svg>
-            </a>
-            <a href="https://open.spotify.com/show/1Ij0BoHaoobj5Mez7mAS22" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 1.8A10.2 10.2 0 1 0 12 22.2 10.2 10.2 0 0 0 12 1.8z"/><path d="M6.2 9.1c3.8-1.1 8.6-.7 11.7 1.2M7 12.1c3.2-.9 7.3-.5 9.9 1.1M7.8 15c2.6-.7 5.8-.4 7.9.9" fill="none" stroke="var(--paper)" stroke-width="1.4" stroke-linecap="round"/></svg>
-            </a>
-            <a href="https://tipografi.substack.com/" target="_blank" rel="noopener noreferrer" aria-label="Substack" title="Substack">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M3 4h18v2H3zm0 4h18v2H3zm0 4h18v2H3zm0 4h18v5l-9-3.5L3 21z"/></svg>
-            </a>
-          </nav>
-        </div>
+        <nav class="footer-col" aria-label="Diğer projeler" data-i18n-aria-label="footer.otherProjectsAria">
+          <p class="footer-col-title" data-i18n="footer.otherProjects">DİĞER PROJELER</p>
+          <ul class="footer-link-list">
+            <li><a href="https://tipografitoplulugu.github.io/bulten-arsivi/" data-i18n="footer.archive">Tipografi Bülteni Arşivi</a></li>
+            <li><a href="https://tipografitoplulugu.github.io/sozluk/" data-i18n="footer.glossary">Tipografi Sözlüğü</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Topluluk bağlantıları" data-i18n-aria-label="footer.communityAria">
+          <p class="footer-col-title" data-i18n="footer.community">TOPLULUK</p>
+          <ul class="footer-link-list">
+            <li><a href="https://tipografi.substack.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.subscribe">Bültene Abone Ol</span> <span class="footer-ext-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/tipografitoplulugu/turkish-type-index" target="_blank" rel="noopener noreferrer">GitHub <span class="footer-ext-arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom-row">
+        <p class="footer-license">© 2026 Türkçe Tipografi Topluluğu. <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.tr" data-i18n-href="footer.licenseUrl" rel="license">CC BY-NC-ND 4.0</a></p>
+        <nav class="footer-social" aria-label="Sosyal medya bağlantıları" data-i18n-aria-label="footer.social">
+          <a href="https://www.facebook.com/tipografi/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M13.6 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6H17V3.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.3v2.4H7.8v3.2h2.7V21z"/></svg>
+          </a>
+          <a href="https://x.com/tipografi" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.1l7.3-8.4L2.7 2h6.4l4.4 5.9L18.9 2zm-1.1 17.8h1.7L8.4 4.1H6.6z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/tipografitoplulugu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect class="icon-stroke" x="3.2" y="3.2" width="17.6" height="17.6" rx="5.1"/><circle class="icon-stroke" cx="12" cy="12" r="4.1"/><circle class="icon-fill" cx="17.7" cy="6.6" r="1.1"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@tipografi" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path d="m9.6 15.8 6.2-3.8-6.2-3.8z" fill="var(--paper)"/></svg>
+          </a>
+          <a href="https://open.spotify.com/show/1Ij0BoHaoobj5Mez7mAS22" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M12 1.8A10.2 10.2 0 1 0 12 22.2 10.2 10.2 0 0 0 12 1.8z"/><path d="M6.2 9.1c3.8-1.1 8.6-.7 11.7 1.2M7 12.1c3.2-.9 7.3-.5 9.9 1.1M7.8 15c2.6-.7 5.8-.4 7.9.9" fill="none" stroke="var(--paper)" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </a>
+          <a href="https://tipografi.substack.com/" target="_blank" rel="noopener noreferrer" aria-label="Substack" title="Substack">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M3 4h18v2H3zm0 4h18v2H3zm0 4h18v2H3zm0 4h18v5l-9-3.5L3 21z"/></svg>
+          </a>
+        </nav>
       </div>
     </footer>
   </div>

@@ -334,113 +334,182 @@ mark.search-hit {
 
 /* Footer */
 .archive-footer {
-  font-family: "DM Mono", monospace;
-  margin-top: 3rem;
+  margin-top: 4.5rem;
   border-top: 1px solid var(--line);
-  padding: 1.25rem 0 .2rem;
+  padding: 2.5rem 0 0.5rem;
   color: var(--muted);
-  font-size: .82rem;
-  line-height: 1.55;
 }
 
-.footer-content {
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(190px, 0.9fr) minmax(160px, 0.75fr);
+  gap: 2rem 3rem;
+  align-items: start;
+}
+
+.footer-brand {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
 }
 
-.footer-top-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .5rem 1.5rem;
-  flex-wrap: wrap;
-}
-
-.footer-name {
+.footer-brand-title {
+  margin: 0;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   color: var(--ink);
+  font-variant-ligatures: common-ligatures contextual;
+  -webkit-font-variant-ligatures: common-ligatures contextual;
+  font-feature-settings: "liga" 1, "dlig" 0;
+  -webkit-font-feature-settings: "liga" 1, "dlig" 0;
+}
+
+.footer-brand-desc {
+  margin: 0;
+  max-width: 38ch;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+  font-family: "DM Mono", monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--link);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.footer-contact-link:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-col {
+  min-width: 0;
+}
+
+.footer-col-title {
+  margin: 0 0 0.85rem;
+  font-family: "DM Mono", monospace;
+  font-size: 0.7rem;
   font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.footer-link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer-link-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.footer-link-list a:hover {
+  color: var(--link);
+}
+
+.footer-ext-arrow {
+  font-family: "DM Mono", monospace;
+  font-size: 0.76em;
+  color: var(--muted);
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.footer-link-list a:hover .footer-ext-arrow {
+  color: var(--link);
+  transform: translate(1px, -1px);
 }
 
 .footer-bottom-row {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-}
-
-.footer-credit {
-  display: flex;
-  align-items: baseline;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: .5rem;
-  color: var(--muted);
-  font-size: .78rem;
-  line-height: 1.5;
+  gap: 0.85rem 1.5rem;
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
 }
 
-.footer-credit a {
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.footer-credit a:hover {
-  color: var(--link);
-  text-decoration: underline;
-}
-
-.footer-actions {
-  display: flex;
-  align-items: baseline;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: .5rem;
-  font-size: .78rem;
-  line-height: 1.5;
-}
-
-.footer-actions a {
+.footer-license {
+  margin: 0;
   font-family: "DM Mono", monospace;
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.footer-license a {
   color: var(--link);
-  font-size: .78rem;
-  font-weight: 400;
   text-decoration: none;
 }
 
-.footer-actions a:hover {
+.footer-license a:hover {
   text-decoration: underline;
-}
-
-.footer-actions span {
-  color: var(--muted);
-  font-size: .78rem;
+  text-underline-offset: 3px;
 }
 
 .footer-social {
   display: flex;
   align-items: center;
-  gap: .85rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  gap: 0.45rem;
 }
 
 .footer-social a {
+  width: 34px;
+  height: 34px;
   display: inline-flex;
-  width: 1.2rem;
-  height: 1.2rem;
   align-items: center;
   justify-content: center;
   color: var(--muted);
-  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
   text-decoration: none;
-  transition: color 120ms ease;
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
 }
 
 .footer-social a:hover {
-  color: var(--link);
+  color: var(--ink);
+  background: var(--surface-subtle);
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
 }
 
 .footer-social svg {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 1rem;
+  height: 1rem;
 }
 
 .footer-social .icon-fill {
@@ -452,7 +521,7 @@ mark.search-hit {
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 2;
+  stroke-width: 1.75;
 }
 
 /* ==========================================================================
@@ -1812,24 +1881,24 @@ mark.search-hit {
     font-size: 1.75rem;
   }
 
-  .footer-content {
-    gap: 1rem;
+  .archive-footer {
+    margin-top: 3.5rem;
+    padding-top: 2rem;
   }
 
-  .footer-top-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: .5rem;
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.5rem;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
   }
 
   .footer-bottom-row {
     flex-direction: column;
     align-items: flex-start;
-    gap: .5rem;
-  }
-
-  .footer-actions {
-    justify-content: flex-start;
+    margin-top: 1.75rem;
   }
 }
 
@@ -1883,6 +1952,11 @@ mark.search-hit {
 
   .seg-prefix {
     display: none;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 }
 
