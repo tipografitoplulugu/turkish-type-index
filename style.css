@@ -85,17 +85,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Base Container (default / ekle.html) */
+/* Shared page container */
 .archive-container {
-  max-width: 1120px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 2.2rem 2.25rem 5rem;
-}
-
-/* Expanded Container for Directory Site (1320px) */
-body.page-dizin .archive-container {
-  max-width: 1320px;
-  padding: 2rem 2rem 5rem;
+  padding: 32px 32px 5rem;
 }
 
 /* Typography Defaults */
@@ -1849,8 +1843,8 @@ mark.search-hit {
 
 /* 760px: Tablet & Mobile Headings & Padding */
 @media (max-width: 760px) {
-  body.page-dizin .archive-container {
-    padding: 1.25rem 1rem 3.5rem;
+  .archive-container {
+    padding: 20px 16px 3.5rem;
   }
 
   .site-header {
@@ -2073,7 +2067,7 @@ body:not(.page-dizin) .hero-copy {
   font-size: .875rem;
 }
 @media (max-width: 760px) {
-  body:not(.page-dizin) .archive-container { padding: 1.15rem 1rem 3rem; }
+  body:not(.page-dizin) .archive-container { padding-bottom: 3rem; }
   body:not(.page-dizin) h1 { font-size: clamp(2.35rem, 10vw, 3.4rem); }
   body:not(.page-dizin) .hero-copy { font-size: 1rem; }
 }
