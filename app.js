@@ -10,15 +10,10 @@
   "use strict";
 
   const DATA_URL = "./data/index.json";
-  const THEME_STORAGE_KEY_INDEX = "tipografi-index-theme";
-  const THEME_STORAGE_KEY_ARCHIVE = "tipografi-archive-theme";
   const VIEW_STORAGE_KEY = "tipografi-index-view";
   const translations = window.TTTI18N;
   let activeLanguage = translations.getLanguage();
   const t = (key, values) => translations.t(key, activeLanguage, values);
-
-  const SUN_SVG = `<circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>`;
-  const MOON_SVG = `<path d="M20.1 15.2A8.4 8.4 0 0 1 8.8 3.9 8.5 8.5 0 1 0 20.1 15.2Z"/>`;
 
   // App State: 'loading' | 'ready' | 'error'
   let appState = "loading";
@@ -41,8 +36,6 @@
   let scrollTicking = false;
 
   // DOM Elements
-  const themeToggleBtn = document.getElementById("theme-toggle");
-  const themeIcon = document.getElementById("theme-icon");
   const searchInput = document.getElementById("search-input");
   const searchClearBtn = document.getElementById("search-clear-btn");
   const categorySegmented = document.getElementById("category-segmented");
@@ -66,62 +59,6 @@
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   function getScrollBehavior() {
     return reducedMotionQuery.matches ? "auto" : "smooth";
-  }
-
-  // -------------------------------------------------------------
-  // Theme Management (Synchronized across both archive & index)
-  // -------------------------------------------------------------
-
-  function getSystemTheme() {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-
-  function getActiveTheme() {
-    return document.documentElement.getAttribute("data-theme") || "light";
-  }
-
-  function updateThemeUI(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    if (!themeIcon || !themeToggleBtn) return;
-    if (theme === "dark") {
-      themeIcon.innerHTML = SUN_SVG;
-      themeToggleBtn.setAttribute("aria-label", t("theme.toLight"));
-      themeToggleBtn.setAttribute("title", t("theme.toLight"));
-    } else {
-      themeIcon.innerHTML = MOON_SVG;
-      themeToggleBtn.setAttribute("aria-label", t("theme.toDark"));
-      themeToggleBtn.setAttribute("title", t("theme.toDark"));
-    }
-  }
-
-  function toggleTheme() {
-    const next = getActiveTheme() === "dark" ? "light" : "dark";
-    updateThemeUI(next);
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY_ARCHIVE, next);
-      localStorage.setItem(THEME_STORAGE_KEY_INDEX, next);
-    } catch (e) {
-      /* ignore */
-    }
-  }
-
-  function initTheme() {
-    const theme = getActiveTheme();
-    updateThemeUI(theme);
-
-    if (themeToggleBtn) {
-      themeToggleBtn.addEventListener("click", toggleTheme);
-    }
-
-    try {
-      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-        if (!localStorage.getItem(THEME_STORAGE_KEY_ARCHIVE) && !localStorage.getItem(THEME_STORAGE_KEY_INDEX)) {
-          updateThemeUI(e.matches ? "dark" : "light");
-        }
-      });
-    } catch (e) {
-      /* ignore */
-    }
   }
 
   function initSuggestEntryForm() {
@@ -1167,7 +1104,6 @@
   function initEventListeners() {
     window.addEventListener("ttti:languagechange", (event) => {
       activeLanguage = event.detail?.language === "en" ? "en" : "tr";
-      updateThemeUI(getActiveTheme());
       renderUpdatedAt();
       if (appState === "ready") {
         renderResults();
@@ -1258,7 +1194,6 @@
   // -------------------------------------------------------------
 
   document.addEventListener("DOMContentLoaded", () => {
-    initTheme();
     initSuggestEntryForm();
     initViewMode();
     initStickyOffsetObserver();

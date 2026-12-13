@@ -8,15 +8,17 @@
       "language.label": "Dil seçimi",
       "language.tr": "Türkçe seç",
       "language.en": "İngilizce seç",
-      "logo.alt": "Türkçe Tipografi Topluluğu logosu",
       "skip.search": "Arama ve filtrelere geç",
       "skip.list": "Kayıt listesine geç",
-      "home.label": "Ana sayfa",
-      "header.links": "Yayın ve topluluk bağlantıları",
+      "header.brand": "Türkçe Tipografi Topluluğu",
+      "header.projects": "Projeler",
+      "header.index": "Dizin",
       "header.newsletter": "Bülten Arşivi",
-      "theme.toLight": "Açık moda geç",
-      "theme.toDark": "Koyu moda geç",
-      "hero.eyebrow": "DİZİN",
+      "header.newsletterUrl": "https://tipografitoplulugu.github.io/bulten-arsivi/",
+      "header.glossary": "Sözlük",
+      "header.glossaryLabel": "Sözlük",
+      "theme.toLight": "Açık temaya geç",
+      "theme.toDark": "Koyu temaya geç",
       "page.title": "Yazı Tasarımcıları ve Yazıevleri",
       "page.description": "Türkiye’den yazı tasarımcılarını ve yazıevlerini bir araya getiren açık dizin. Dizine kayıt için belirli ölçütlerin karşılanması gerekir.",
       "criteria.link": "Dahil olma ölçütlerini okuyun",
@@ -177,18 +179,20 @@
       "platform.website": "Web Sitesi"
     },
     en: {
-      "language.label": "Language selection",
+      "language.label": "Language",
       "language.tr": "Select Turkish",
       "language.en": "Select English",
-      "logo.alt": "Türkçe Tipografi Topluluğu logo",
       "skip.search": "Skip to search and filters",
       "skip.list": "Skip to directory entries",
-      "home.label": "Home",
-      "header.links": "Publication and community links",
-      "header.newsletter": "Newsletter archive",
-      "theme.toLight": "Switch to light mode",
-      "theme.toDark": "Switch to dark mode",
-      "hero.eyebrow": "DIRECTORY",
+      "header.brand": "Turkish Typography Society",
+      "header.projects": "Projects",
+      "header.index": "Index",
+      "header.newsletter": "Newsletter Archive",
+      "header.newsletterUrl": "https://tipografitoplulugu.github.io/bulten-arsivi/en/",
+      "header.glossary": "Glossary",
+      "header.glossaryLabel": "Glossary (Turkish)",
+      "theme.toLight": "Switch to light theme",
+      "theme.toDark": "Switch to dark theme",
       "page.title": "Type Designers & Type Foundries",
       "page.description": "An open directory bringing together type designers and type foundries from Türkiye. Entries must meet certain criteria.",
       "criteria.link": "Read the inclusion criteria",
@@ -435,17 +439,8 @@
     root.querySelectorAll("[data-i18n-href]").forEach((element) => {
       element.setAttribute("href", t(element.dataset.i18nHref, language));
     });
-    updateLanguageSwitchers(language);
-  }
-
-  function updateLanguageSwitchers(language) {
-    document.querySelectorAll(".language-switcher").forEach((switcher) => {
-      switcher.setAttribute("aria-label", t("language.label", language));
-      switcher.querySelectorAll("[data-language-option]").forEach((button) => {
-        const isActive = button.dataset.languageOption === language;
-        button.classList.toggle("active", isActive);
-        button.setAttribute("aria-pressed", isActive ? "true" : "false");
-      });
+    root.querySelectorAll("[data-language-option]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.languageOption === language));
     });
   }
 

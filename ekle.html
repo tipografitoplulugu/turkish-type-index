@@ -3,23 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F8F5">
   <meta name="robots" content="noindex">
   <meta name="description" content="Türkçe Tipografi Topluluğu yazı tasarımcıları ve yazıevleri dizinine yeni kayıt önerin.">
   <title>Yeni Kayıt Ekle — Yazı Tasarımcıları ve Yazıevleri</title>
   <link rel="icon" type="image/png" href="logo.png">
+  <!-- Apply the saved theme before loading styles. -->
+  <script src="theme.js?v=20261213"></script>
+  <script>TTTTheme.init();</script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css">
-  <script src="i18n.js?v=20261120"></script>
-
-  <script>
-    (() => {
-      const savedTheme = localStorage.getItem('tipografi-index-theme') || localStorage.getItem('tipografi-archive-theme');
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', savedTheme || systemTheme);
-    })();
-  </script>
+  <link rel="stylesheet" href="style.css?v=20261213">
+  <script src="i18n.js?v=20261213"></script>
 
   <style>
     .admin-grid {
@@ -188,30 +185,44 @@
 </head>
 <body>
   <div class="archive-container">
-    <!-- Header -->
-    <header class="archive-brand-header">
-      <div class="brand-identity">
-        <a href="./" class="brand-logo-link">
-          <img class="brand-logo" src="logo.png" alt="Türkçe Tipografi Topluluğu logosu" data-i18n-alt="logo.alt" width="48" height="48">
+    <header class="site-header">
+      <div class="site-header__top">
+        <a class="site-header__brand" href="./">
+          <img class="site-header__logo" src="./logo.png" width="36" height="36" alt="">
+          <span data-i18n="header.brand">Türkçe Tipografi Topluluğu</span>
         </a>
-        <div>
-          <div class="brand-name">Türkçe Tipografi Topluluğu</div>
+        <div class="site-header__controls">
+          <div class="site-header__language" role="group" aria-label="Dil seçimi" data-i18n-aria-label="language.label">
+            <button type="button" data-language-option="tr" aria-pressed="true" aria-label="Türkçe seç" title="Türkçe seç" data-i18n-aria-label="language.tr" data-i18n-title="language.tr">TR</button>
+            <button type="button" data-language-option="en" aria-pressed="false" aria-label="İngilizce seç" title="İngilizce seç" data-i18n-aria-label="language.en" data-i18n-title="language.en">EN</button>
+          </div>
+          <button
+            id="theme-toggle"
+            class="site-header__theme"
+            type="button"
+            aria-label="Koyu temaya geç"
+            aria-pressed="false"
+            title="Koyu temaya geç"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
         </div>
       </div>
-      <nav class="brand-links">
-        <a href="./" data-i18n="admin.back">← Dizin Ana Sayfasına Dön</a>
+      <nav class="site-header__projects" aria-label="Projeler" data-i18n-aria-label="header.projects">
+        <a class="site-header__project" href="./" aria-current="location" data-i18n="header.index">Dizin</a>
+        <a class="site-header__project" href="https://tipografitoplulugu.github.io/bulten-arsivi/" data-i18n="header.newsletter" data-i18n-href="header.newsletterUrl">Bülten Arşivi</a>
+        <a class="site-header__project" href="https://tipografitoplulugu.github.io/sozluk/" hreflang="tr" aria-label="Sözlük" data-i18n="header.glossary" data-i18n-aria-label="header.glossaryLabel">Sözlük</a>
       </nav>
-      <div class="header-controls">
-        <div class="language-switcher" role="group" aria-label="Dil seçimi">
-          <button type="button" class="language-btn" data-language-option="tr" aria-pressed="true" aria-label="Türkçe seç" title="Türkçe seç" data-i18n-aria-label="language.tr" data-i18n-title="language.tr">TR</button>
-          <button type="button" class="language-btn" data-language-option="en" aria-pressed="false" aria-label="İngilizce seç" title="İngilizce seç" data-i18n-aria-label="language.en" data-i18n-title="language.en">EN</button>
-        </div>
-      </div>
     </header>
 
-    <hr class="hero-rule">
-
     <main>
+      <a class="admin-back" href="./" data-i18n="admin.back">← Dizin Ana Sayfasına Dön</a>
       <header class="hero-header">
         <span class="hero-eyebrow" data-i18n="admin.eyebrow">YÖNETİM &amp; KATKI</span>
         <h1 data-i18n="admin.title">Yeni Kayıt Ekle</h1>
