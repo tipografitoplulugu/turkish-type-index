@@ -42,3 +42,17 @@ Bu dizinin ilk temeli, Türkçe Tipografi Topluluğu'nun Dropmark üzerindeki a�
 ## Sürekli Entegrasyon (CI)
 
 Projede GitHub Actions (`.github/workflows/check.yml`) yapılandırılmıştır. `main` dalına yapılan her `push` ve açılan her `pull_request` işleminde Python ortamı kurularak `python3 add.py --check` çalıştırılır ve veri bütünlüğü otomatik olarak denetlenir.
+
+---
+
+## Topluluk & Bağlantılar
+
+- **E-posta:** [tipografitoplulugu@gmail.com](mailto:tipografitoplulugu@gmail.com)
+- **Tipografi Bülteni:** [tipografi.substack.com](https://tipografi.substack.com/)
+- **Bülten Arşivi:** [tipografitoplulugu.github.io/bulten-arsivi](https://tipografitoplulugu.github.io/bulten-arsivi/)
+- **Yazı Tasarımcıları Dizini:** [tipografitoplulugu.github.io/turkish-type-index](https://tipografitoplulugu.github.io/turkish-type-index/)
+- **Sözlük:** [tipografitoplulugu.github.io/sozluk](https://tipografitoplulugu.github.io/sozluk/)
+- **Medium:** [medium.com/tipografi](https://medium.com/tipografi)
+- **X:** [@tipografi](https://x.com/tipografi)
+- **Instagram:** [@tipografitoplulugu](https://www.instagram.com/tipografitoplulugu/)
+- **YouTube:** [@tipografi](https://www.youtube.com/@tipografi)

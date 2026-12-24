@@ -42,3 +42,17 @@ The initial foundation of this directory was compiled from Türkçe Tipografi To
 ## Continuous Integration (CI)
 
 GitHub Actions (`.github/workflows/check.yml`) is configured in this repository. On every `push` to `main` and every `pull_request`, a Python environment is set up and `python3 add.py --check` is executed to automatically verify data integrity.
+
+---
+
+## Community & Links
+
+- **Email:** [tipografitoplulugu@gmail.com](mailto:tipografitoplulugu@gmail.com)
+- **Tipografi Bülteni:** [tipografi.substack.com](https://tipografi.substack.com/)
+- **Newsletter Archive:** [tipografitoplulugu.github.io/bulten-arsivi](https://tipografitoplulugu.github.io/bulten-arsivi/)
+- **Type Designers Directory:** [tipografitoplulugu.github.io/turkish-type-index](https://tipografitoplulugu.github.io/turkish-type-index/)
+- **Glossary:** [tipografitoplulugu.github.io/sozluk](https://tipografitoplulugu.github.io/sozluk/)
+- **Medium:** [medium.com/tipografi](https://medium.com/tipografi)
+- **X:** [@tipografi](https://x.com/tipografi)
+- **Instagram:** [@tipografitoplulugu](https://www.instagram.com/tipografitoplulugu/)
+- **YouTube:** [@tipografi](https://www.youtube.com/@tipografi)
